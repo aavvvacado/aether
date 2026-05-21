@@ -130,30 +130,35 @@ class DashboardScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: <Widget>[
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        const Text(
-                          'PROJECT AETHER',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 3.0,
-                            color: Color(0xFF00F2FE),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          const Text(
+                            'PROJECT AETHER',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 3.0,
+                              color: Color(0xFF00F2FE),
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'NERVOUS SYSTEM DASHBOARD',
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 0.5,
-                            color: Colors.white.withOpacity(0.95),
+                          const SizedBox(height: 4),
+                          Text(
+                            'NERVOUS SYSTEM DASHBOARD',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 0.5,
+                              color: Colors.white.withOpacity(0.95),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
+                    const SizedBox(width: 12),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
@@ -165,6 +170,7 @@ class DashboardScreen extends StatelessWidget {
                         ),
                       ),
                       child: const Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
                           Icon(Icons.wifi, color: Color(0xFF00F2FE), size: 14),
                           SizedBox(width: 6),
@@ -291,15 +297,19 @@ class BossTimerPanel extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
-                          Text(
-                            'WORLD BOSS: AURELIA THE DREADED',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                              letterSpacing: 1.5,
-                              color: Colors.white.withOpacity(0.6),
+                          Expanded(
+                            child: Text(
+                              'WORLD BOSS: AURELIA THE DREADED',
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1.5,
+                                color: Colors.white.withOpacity(0.6),
+                              ),
                             ),
                           ),
+                          const SizedBox(width: 8),
                           Text(
                             '${(hp * 100).toStringAsFixed(1)}% HP',
                             style: TextStyle(
@@ -326,10 +336,14 @@ class BossTimerPanel extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: <Widget>[
-                          const Text(
-                            'DECISION TIMELINE:',
-                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.grey),
+                          const Expanded(
+                            child: Text(
+                              'DECISION TIMELINE:',
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.grey),
+                            ),
                           ),
+                          const SizedBox(width: 8),
                           Text(
                             state.formattedTime,
                             style: const TextStyle(
@@ -386,20 +400,26 @@ class GeoRaidPanel extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  const Row(
-                    children: <Widget>[
-                      Icon(Icons.shield, color: Color(0xFFFF8C00), size: 18),
-                      SizedBox(width: 8),
-                      Text(
-                        'GEO-RAID REGISTRY',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1.0,
+                  const Expanded(
+                    child: Row(
+                      children: <Widget>[
+                        Icon(Icons.shield, color: Color(0xFFFF8C00), size: 18),
+                        SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'GEO-RAID REGISTRY',
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 1.0,
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
                     '${state.slotsFilled}/${state.maxSlots} SLOTS',
                     style: TextStyle(
@@ -585,12 +605,15 @@ class _ChatPanelState extends State<ChatPanel> {
             children: <Widget>[
               Icon(Icons.forum, color: Color(0xFF00F2FE), size: 18),
               SizedBox(width: 8),
-              Text(
-                'ENGAGEMENT BROADCAST',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.0,
+              Expanded(
+                child: Text(
+                  'ENGAGEMENT BROADCAST',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.0,
+                  ),
                 ),
               ),
             ],
@@ -643,14 +666,17 @@ class _ChatPanelState extends State<ChatPanel> {
                               Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: <Widget>[
-                                  Text(
-                                    msg.sender,
-                                    style: TextStyle(
-                                      color: isSystem
-                                          ? const Color(0xFF00F2FE)
-                                          : const Color(0xFFFF8C00),
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 11,
+                                  Flexible(
+                                    child: Text(
+                                      msg.sender,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color: isSystem
+                                            ? const Color(0xFF00F2FE)
+                                            : const Color(0xFFFF8C00),
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 11,
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(width: 8),

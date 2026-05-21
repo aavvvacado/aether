@@ -48,6 +48,18 @@ app.*.map.json
 /windows/flutter/ephemeral/
 /macos/flutter/ephemeral/
 
+# Secrets and local configurations
+.env
+*.env
+android/key.properties
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_assets/
+
+# Web builds
+.web/
+
 # Ensure critical Project Aether telemetry and reports are NOT ignored
 !ARCHITECTURE_REPORT.md
 !AETHER_TELEMETRY.md
+

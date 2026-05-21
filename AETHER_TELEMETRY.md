@@ -10,6 +10,6 @@
 ✅ Targeted repaints detected.
 
 ## 2. Developer Thought Log
-- **main.dart** (Line 233): Using RepaintBoundary around the high-frequency 100ms BossTimer ticks to
-- **main.dart** (Line 362): Using localized BlocBuilder to isolate rebuilds of the Geo-Raid card
+- **main.dart** (Line 239): Using RepaintBoundary around the high-frequency 100ms BossTimer ticks to
+- **main.dart** (Line 376): Using localized BlocBuilder to isolate rebuilds of the Geo-Raid card
 - **raid_service.dart** (Line 34): Using AsyncMutex to serialize transaction blocks because fake_cloud_firestore
