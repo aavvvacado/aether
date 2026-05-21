@@ -1,0 +1,24 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "setup.dart"
+    - "aether_linter.dart"
+    - "aether_compiler.dart"
+    - "test/**"
+
+linter:
+  rules:
+    - always_specify_types
+    - avoid_print
+    - avoid_dynamic_calls
+    - empty_catches
+    - unawaited_futures
+    - cancel_subscriptions
+    - close_sinks
+    - prefer_const_constructors
+    - always_declare_return_types
+    - prefer_final_locals
+    - prefer_is_empty
+    - unnecessary_brace_in_string_interps
+    - valid_regexps
