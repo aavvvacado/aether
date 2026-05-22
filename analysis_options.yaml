@@ -1,12 +1,5 @@
 include: package:flutter_lints/flutter.yaml
 
-analyzer:
-  exclude:
-    - "setup.dart"
-    - "aether_linter.dart"
-    - "aether_compiler.dart"
-    - "test/**"
-
 linter:
   rules:
     - always_specify_types

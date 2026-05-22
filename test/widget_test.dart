@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('Simple placeholder test', () {
-    expect(true, isTrue);
+  group('Placeholder', () {
+    test('Simple placeholder test', () async {
+      const bool value = true;
+      expect(value, isTrue);
+    });
   });
 }
